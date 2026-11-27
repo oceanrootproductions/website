@@ -9,6 +9,8 @@ type Props = {
   cover: string;
   /** Width / height of the game view. */
   aspectRatio?: number;
+  /** The small line under the start button. */
+  caption?: string;
 };
 
 // Safari on older iPads only has the prefixed Fullscreen API.
@@ -29,6 +31,7 @@ export default function GamePlayer({
   src,
   cover,
   aspectRatio = 16 / 9,
+  caption = "Free · Runs in your browser",
 }: Props) {
   const frameRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef<HTMLIFrameElement>(null);
@@ -161,7 +164,7 @@ export default function GamePlayer({
                 {actionLabel}
               </span>
               <span className="relative hidden text-xs uppercase tracking-[0.22em] text-white/60 sm:block">
-                Free · Runs in your browser
+                {caption}
               </span>
             </button>
           )}

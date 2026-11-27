@@ -38,6 +38,19 @@ Steps:
 3. Enable GitHub Pages: Settings → Pages → Source: GitHub Actions.
 4. Push to `main`. The site will deploy automatically to `https://<user>.github.io/<repo>/`.
 
+## Private previews
+
+Unreleased games are shown to partners at `/preview/<game>`, behind an access code. The page is linked from nowhere on
+the site, and nothing about those games is kept in this repository (it is public): their files live in the R2 bucket,
+in a folder that only the access code leads to.
+
+- Publish or update a game: `node cloudflare/web-assets/publish-preview.mjs "<game folder>"` (it asks for the code).
+- Take one away: `--remove <slug>`. Take away everything a code opens: `--revoke`.
+- Try it without publishing: add `--local`, with `npx wrangler dev` running in `cloudflare/web-assets` and the site
+  started as `VITE_PREVIEW_BASE=http://localhost:8787 npm run dev`.
+
+The top of `publish-preview.mjs` says what a game folder must hold and how the code protects the files.
+
 ## Notes on Performance
 
 - The 3D hero is code-split and lazy-loaded with Suspense.

@@ -12,6 +12,8 @@ export type WebGame = {
   requiresWebGPU?: boolean
   /** Shows a notice on touch screens, for builds without touch controls. */
   needsKeyboard?: boolean
+  /** How that notice ends; defaults to "Open this page on a computer to walk around." */
+  keyboardNote?: string
   /** Wording for experiences that aren't games; the defaults suit a game. */
   actionLabel?: string // the Play button and browser tab title; defaults to "Play <title>"
   aboutHeading?: string // defaults to "About the game"

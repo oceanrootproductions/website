@@ -1,0 +1,5 @@
+{
+  "salt": "oceanroot-private-preview-v1",
+  "iterations": 250000,
+  "bytes": 16
+}

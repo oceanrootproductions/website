@@ -16,6 +16,7 @@ import BloopTerms from "./routes/BloopTerms";
 import ClayzicsPrivacy from "./routes/ClayzicsPrivacy";
 import ClayzicsTerms from "./routes/ClayzicsTerms";
 import GamePage, { GameHome } from "./routes/GamePage";
+import Preview from "./routes/Preview";
 
 const router = createBrowserRouter(
   [
@@ -34,6 +35,8 @@ const router = createBrowserRouter(
         { path: "bloop/terms", element: <BloopTerms /> },
         { path: "clayzics/privacy", element: <ClayzicsPrivacy /> },
         { path: "clayzics/terms", element: <ClayzicsTerms /> },
+        // Unreleased work for partners, behind an access code. Linked from nowhere on the site (src/data/previews.ts).
+        { path: "preview/:slug?", element: <Preview /> },
         // Each game's pages share its name: /clayzics/play, /clayzics/privacy, /clayzics/terms.
         { path: ":slug/play", element: <GamePage /> },
         { path: ":slug", element: <GameHome /> },
